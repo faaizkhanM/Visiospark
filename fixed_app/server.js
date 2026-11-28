@@ -1,17 +1,25 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+require('dotenv').config();
 const crypto = require('crypto');
 const express = require('express');
 const session = require('express-session');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const path = require('path');
 const User = require('./models/User');
 
 const app = express();
 const PORT = 5000;
 const HOST = '127.0.0.1';
-const MONGO_URI = 'mongodb://127.0.0.1:27017/visiospark_fixed';
+const MONGODB_URI = process.env.MONGODB_URI;
+const DB_NAME = process.env.DB_FIXED || 'websecurity_fixed';
 
-// Disable stack trace leaks in Express
+if (!MONGODB_URI) {
+  console.error('Error: MONGODB_URI is not set. Add it to .env in the project root.');
+  process.exit(1);
+}
+
+// Disable stack trace leaks and Express fingerprinting
 app.set('env', 'production');
 app.disable('x-powered-by');
 
@@ -41,6 +49,20 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function normalizeUser(user) {
+  const numericId = user.id !== undefined ? user.id : user.employeeId;
+  const displayName = user.display_name || user.displayName || user.username;
+  return {
+    id: numericId,
+    employeeId: numericId,
+    username: user.username,
+    role: user.role,
+    display_name: displayName,
+    displayName,
+    email: user.email
+  };
+}
+
 /**
  * Shared credential validator for /api/login and /api/quick-login.
  * Rejects non-string inputs (e.g. NoSQL operators) with 400 and verifies bcrypt hash.
@@ -61,30 +83,31 @@ async function authenticateCredentials(req, res, successMessage) {
     return res.status(400).json({ error: 'Invalid input: password must be a string' });
   }
 
-  const user = await User.findOne({ username: String(username) });
+  const normalizedUsername = String(username).trim().toLowerCase();
+  const user = await User.findOne({ username: normalizedUsername });
   if (!user) {
     return res.status(401).json({ error: 'Invalid username or password' });
   }
 
-  const passwordValid = await bcrypt.compare(password, user.password);
+  const storedHash = user.passwordHash || user.password;
+  if (!storedHash) {
+    return res.status(401).json({ error: 'Invalid username or password' });
+  }
+
+  const passwordValid = await bcrypt.compare(password, storedHash);
   if (!passwordValid) {
     return res.status(401).json({ error: 'Invalid username or password' });
   }
 
+  const normalized = normalizeUser(user);
   req.session.userId = user._id;
-  req.session.numericId = user.id;
-  req.session.username = user.username;
-  req.session.role = user.role;
+  req.session.numericId = normalized.id;
+  req.session.username = normalized.username;
+  req.session.role = normalized.role;
 
   return res.status(200).json({
     message: successMessage,
-    user: {
-      id: user.id,
-      username: user.username,
-      role: user.role,
-      display_name: user.display_name,
-      email: user.email
-    }
+    user: normalized
   });
 }
 
@@ -126,13 +149,10 @@ app.get('/api/dashboard', async (req, res, next) => {
       return res.status(401).json({ error: 'Session user not found' });
     }
 
+    const normalized = normalizeUser(user);
     return res.status(200).json({
       marker: 'LOGGED_IN_USER_MARKER',
-      id: user.id,
-      username: user.username,
-      role: user.role,
-      display_name: user.display_name,
-      email: user.email
+      ...normalized
     });
   } catch (err) {
     return next(err);
@@ -162,7 +182,7 @@ app.get('/api/admin', async (req, res, next) => {
   }
 });
 
-// V4 Fix: object-level authorization checking currentUser.id === targetId || currentUser.role === 'admin'
+// V4 Fix: object-level authorization checking currentUser numeric ID === targetId || admin
 app.get('/api/profile/:id', async (req, res, next) => {
   if (!req.session || !req.session.userId) {
     return res.status(401).json({ error: 'Authentication required' });
@@ -179,22 +199,22 @@ app.get('/api/profile/:id', async (req, res, next) => {
       return res.status(401).json({ error: 'Session user not found' });
     }
 
-    if (currentUser.id !== targetId && currentUser.role !== 'admin') {
+    const currentNumericId = Number(currentUser.employeeId || currentUser.id);
+    if (currentNumericId !== targetId && currentUser.role !== 'admin') {
       return res.status(403).json({ error: 'Forbidden: you may only view your own profile' });
     }
 
-    const targetUser = await User.findOne({ id: targetId });
+    const targetUser = await User.findOne({
+      $or: [{ id: targetId }, { employeeId: targetId }]
+    });
     if (!targetUser) {
       return res.status(404).json({ error: 'Profile not found' });
     }
 
+    const normalized = normalizeUser(targetUser);
     return res.status(200).json({
-      marker: `PROFILE_DATA_ID_${targetUser.id}`,
-      id: targetUser.id,
-      username: targetUser.username,
-      display_name: targetUser.display_name,
-      email: targetUser.email,
-      role: targetUser.role
+      marker: `PROFILE_DATA_ID_${normalized.id}`,
+      ...normalized
     });
   } catch (err) {
     return next(err);
@@ -205,10 +225,11 @@ app.get('/api/profile/:id', async (req, res, next) => {
 app.get('/api/search', async (req, res, next) => {
   const q = typeof req.query.q === 'string' ? req.query.q : '';
   try {
-    const allUsers = await User.find({}, 'id username display_name role').lean();
+    const allUsers = await User.find({}, 'id employeeId username display_name displayName role email').lean();
+    const normalized = allUsers.map(normalizeUser);
     const lower = q.toLowerCase();
     const results = q
-      ? allUsers.filter(
+      ? normalized.filter(
           (u) =>
             u.username.toLowerCase().includes(lower) ||
             u.display_name.toLowerCase().includes(lower)
@@ -229,7 +250,7 @@ app.get('/search-raw', (req, res) => {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Raw Search - VisioSpark</title>
+  <title>Raw Search - AegisCorp</title>
 </head>
 <body>
   <h1>Directory Search (Raw)</h1>
@@ -265,9 +286,9 @@ app.use((err, req, res, next) => {
 });
 
 mongoose
-  .connect(MONGO_URI)
+  .connect(MONGODB_URI, { dbName: DB_NAME })
   .then(() => {
-    console.log('Connected to MongoDB:', MONGO_URI);
+    console.log(`Connected to MongoDB Atlas database: ${DB_NAME}`);
     app.listen(PORT, HOST, () => {
       console.log(`Fixed app listening on http://${HOST}:${PORT}`);
     });

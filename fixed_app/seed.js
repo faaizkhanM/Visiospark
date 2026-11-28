@@ -1,41 +1,56 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('./models/User');
 
-const MONGO_URI = 'mongodb://127.0.0.1:27017/visiospark_fixed';
+const MONGODB_URI = process.env.MONGODB_URI;
+const DB_NAME = process.env.DB_FIXED || 'websecurity_fixed';
 const SALT_ROUNDS = 10;
+
+if (!MONGODB_URI) {
+  console.error('Error: MONGODB_URI is not set in .env');
+  process.exit(1);
+}
 
 const seedUsers = [
   {
     id: 1,
+    employeeId: 1,
     username: 'alice',
-    password: bcrypt.hashSync('alice123', SALT_ROUNDS),
+    passwordHash: bcrypt.hashSync('Alice@123', SALT_ROUNDS),
     role: 'user',
     display_name: 'Alice Mercer',
+    displayName: 'Alice Mercer',
     email: 'alice@corp.local'
   },
   {
     id: 2,
+    employeeId: 2,
     username: 'bob',
-    password: bcrypt.hashSync('bob123', SALT_ROUNDS),
+    passwordHash: bcrypt.hashSync('Bob@123', SALT_ROUNDS),
     role: 'user',
     display_name: 'Bob Vance',
+    displayName: 'Bob Vance',
     email: 'bob@corp.local'
   },
   {
     id: 3,
+    employeeId: 3,
     username: 'admin',
-    password: bcrypt.hashSync('admin123', SALT_ROUNDS),
+    passwordHash: bcrypt.hashSync('Admin@123', SALT_ROUNDS),
     role: 'admin',
     display_name: 'System Administrator',
+    displayName: 'System Administrator',
     email: 'admin@corp.local'
   }
 ];
 
 async function seed() {
   try {
-    await mongoose.connect(MONGO_URI);
-    console.log('Connected to MongoDB:', MONGO_URI);
+    await mongoose.connect(MONGODB_URI, { dbName: DB_NAME });
+    console.log(`Connected to MongoDB Atlas database: ${DB_NAME}`);
 
     await User.deleteMany({});
     console.log('Dropped existing users.');

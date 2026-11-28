@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vanguard Web Security Scanner — Audit Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 32px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .header { background: #0f172a; color: #f8fafc; padding: 24px 28px; border-radius: 12px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-family: monospace; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+    .card .lbl { font-size: 12px; color: #64748b; }
+    .card .val { font-size: 26px; font-weight: 700; margin-top: 6px; font-family: monospace; }
+    .finding { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 16px; page-break-inside: avoid; }
+    .finding-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .test-id { font-family: monospace; background: #e2e8f0; padding: 2px 8px; border-radius: 4px; margin-right: 8px; font-weight: 700; }
+    .owasp { font-size: 12px; color: #64748b; margin-left: 8px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-family: monospace; }
+    .meta { display: flex; gap: 24px; font-size: 12px; color: #475569; margin-bottom: 8px; }
+    .obs { font-size: 13px; line-height: 1.5; margin: 8px 0 12px; }
+    .evidence { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 11px; overflow-x: auto; white-space: pre-wrap; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Vanguard Web Security Scanner &mdash; DAST Audit Report</h1>
+        <div class="sub">Target: http://127.0.0.1:5000 &bull; Mode: AFTER FIX - HARDENED BUILD</div>
+      </div>
+      <div class="sub">2026-11-28T08:44:28.416Z</div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lbl">Total Checks</div><div class="val">5</div></div>
+      <div class="card"><div class="lbl">Critical Findings</div><div class="val" style="color:#dc2626">0</div></div>
+      <div class="card"><div class="lbl">Passed Controls</div><div class="val" style="color:#16a34a">5</div></div>
+      <div class="card"><div class="lbl">Errors / Timeouts</div><div class="val" style="color:#d97706">0</div></div>
+    </div>
+    
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V1</span>
+            <strong>NoSQL Injection</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:44:27.176Z</span>
+        </div>
+        <p class="obs"><strong>Expected:</strong> HTTP 400/401 rejecting operator objects<br/><strong>Observed:</strong> HTTP 400 rejected NoSQL operator payload</p>
+        <pre class="evidence">POST /api/login
+Payload: {&quot;username&quot;:{&quot;$ne&quot;:null},&quot;password&quot;:{&quot;$ne&quot;:null}}
+Status: 400
+Set-Cookie: [REDACTED]
+
+{&quot;error&quot;:&quot;Invalid input: username must be a string&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V2</span>
+            <strong>Authentication Bypass</strong>
+            <span class="owasp">A07:2021 Auth Failures</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/quick-login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:44:27.311Z</span>
+        </div>
+        <p class="obs"><strong>Expected:</strong> HTTP 401 enforcing password verification<br/><strong>Observed:</strong> HTTP 401 enforced password verification</p>
+        <pre class="evidence">POST /api/quick-login
+Payload: {&quot;username&quot;:&quot;alice&quot;}
+Status: 401
+Set-Cookie: [REDACTED]
+
+{&quot;error&quot;:&quot;Username and password are required&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V3</span>
+            <strong>Privilege Escalation</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/admin</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:44:27.431Z</span>
+        </div>
+        <p class="obs"><strong>Expected:</strong> HTTP 403 ignoring client role parameter<br/><strong>Observed:</strong> HTTP 403 denied admin escalation</p>
+        <pre class="evidence">GET /api/admin?role=admin
+Cookie: [REDACTED]
+Status: 403
+
+{&quot;error&quot;:&quot;Forbidden: admin role required&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V4</span>
+            <strong>Insecure Direct Object Reference (IDOR)</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/profile/:id</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:44:27.870Z</span>
+        </div>
+        <p class="obs"><strong>Expected:</strong> HTTP 403 blocking cross-user profile read<br/><strong>Observed:</strong> HTTP 403 blocked cross-user profile read</p>
+        <pre class="evidence">GET /api/profile/2
+Cookie: [REDACTED]
+Status: 403
+
+{&quot;error&quot;:&quot;Forbidden: you may only view your own profile&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V5</span>
+            <strong>Reflected Cross-Site Scripting (XSS)</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /search-raw</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:44:28.282Z</span>
+        </div>
+        <p class="obs"><strong>Expected:</strong> HTML-escaped output (&amp;lt;script&amp;gt;)<br/><strong>Observed:</strong> HTTP 200 HTML-escaped reflected query</p>
+        <pre class="evidence">GET /search-raw?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E
+Status: 200
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;title&gt;Raw Search - AegisCorp&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Directory Search (Raw)&lt;/h1&gt;
+  &lt;div id=&quot;search-output&quot;&gt;Search query: &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;&lt;/div&gt;
+  &lt;p&gt;&lt;a href=&quot;/search&quot;&gt;Back to App Search&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+  </div>
+</body>
+</html>
