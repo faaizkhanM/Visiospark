@@ -1,19 +1,35 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, User, ArrowRight, AlertCircle } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ArrowRight, RotateCcw, AlertCircle } from 'lucide-react';
 import AuthLayout from '../components/AuthLayout';
 
-const DEMO_USERS = [
-  { label: 'Alice - Staff', username: 'alice', password: 'Alice@123' },
-  { label: 'Bob - Analyst', username: 'bob', password: 'Bob@123' },
-  { label: 'Admin - Root', username: 'admin', password: 'Admin@123' }
+const DEMO_ACCOUNTS = [
+  { id: 1, displayName: 'Alice Mercer', roleLabel: 'Staff • User', username: 'alice', password: 'Alice@123' },
+  { id: 2, displayName: 'Bob Vance', roleLabel: 'Analyst • User', username: 'bob', password: 'Bob@123' },
+  { id: 3, displayName: 'System Admin', roleLabel: 'Root • Admin', username: 'admin', password: 'Admin@123' }
 ];
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [selectedHint, setSelectedHint] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  function handleSelectAccount(acc) {
+    setUsername(acc.username);
+    setPassword(acc.password);
+    setSelectedHint(`Autofilled ${acc.displayName} (@${acc.username})`);
+    setError('');
+  }
+
+  function handleReset() {
+    setUsername('');
+    setPassword('');
+    setSelectedHint('');
+    setError('');
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -38,43 +54,32 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout mode="standard">
-      <div className="mb-6">
-        <h1 className="text-xl font-bold text-white">Sign in to AegisCorp</h1>
-        <p className="text-xs text-slate-400 mt-1">
-          Enter your corporate credentials to access Internal Ops.
+    <AuthLayout
+      mode="standard"
+      accounts={DEMO_ACCOUNTS}
+      selectedUsername={username}
+      onSelectAccount={handleSelectAccount}
+    >
+      <div className="mb-5">
+        <h2 className="text-xl font-bold text-[#0F172A]">Standard Login</h2>
+        <p className="text-sm text-[#475569] mt-1">
+          Enter your corporate username and password to continue.
         </p>
       </div>
 
-      <div className="mb-5">
-        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
-          Demo Autofill
+      {selectedHint && (
+        <div className="mb-4 px-3 py-2 rounded-lg bg-blue-50 border border-blue-200 text-xs font-medium text-[#2563EB]">
+          {selectedHint}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {DEMO_USERS.map((demo) => (
-            <button
-              key={demo.username}
-              type="button"
-              onClick={() => {
-                setUsername(demo.username);
-                setPassword(demo.password);
-                setError('');
-              }}
-              className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-400/40 text-xs text-slate-300 transition cursor-pointer"
-            >
-              {demo.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="username" className="block text-xs font-medium text-slate-300 mb-1.5">
+          <label htmlFor="username" className="block text-sm font-medium text-[#0F172A] mb-1.5">
             Username
           </label>
           <div className="relative">
-            <User className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="username"
               type="text"
@@ -82,40 +87,59 @@ export default function LoginPage() {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="alice"
               required
-              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[#090D16] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[15px] text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-xs font-medium text-slate-300 mb-1.5">
+          <label htmlFor="password" className="block text-sm font-medium text-[#0F172A] mb-1.5">
             Password
           </label>
           <div className="relative">
-            <Lock className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[#090D16] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+              className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[15px] text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-blue-700 hover:-translate-y-0.5 text-[15px] font-semibold text-white shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
-          <span>Authenticate</span>
+          <span>Sign In</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </form>
 
+      <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
+        <button
+          type="button"
+          onClick={handleReset}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded px-1.5 py-1"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          <span>Back to Welcome / Reset</span>
+        </button>
+      </div>
+
       {error && (
-        <div className="mt-4 flex items-center gap-2 px-3 py-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
+        <div className="mt-4 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-700">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
