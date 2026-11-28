@@ -1,0 +1,32 @@
+{
+  "name": "visioweb-database",
+  "version": "2.0.0",
+  "description": "Complete MongoDB Atlas database layer for VisioWeb security demo — Visio Spark 2026",
+  "private": true,
+  "scripts": {
+    "seed":          "node scripts/seed.js",
+    "reset":         "node scripts/reset.js",
+    "verify":        "node scripts/verify.js",
+    "compare":       "node scripts/compareDatabases.js",
+    "indexes":       "node scripts/createIndexes.js",
+    "test":          "jest --runInBand --forceExit --testTimeout=30000",
+    "test:verbose":  "jest --runInBand --forceExit --verbose --testTimeout=30000",
+    "test:model":    "jest --runInBand --forceExit tests/userModel.test.js",
+    "test:indexes":  "jest --runInBand --forceExit tests/indexes.test.js",
+    "test:seed":     "jest --runInBand --forceExit tests/seed.test.js",
+    "test:integrity":"jest --runInBand --forceExit tests/integrity.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.4.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "testTimeout": 30000
+  }
+}
