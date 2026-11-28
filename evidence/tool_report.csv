@@ -1,0 +1,41 @@
+"Mode","TestID","Name","OWASP","Endpoint","TestInput","Status","HTTPStatus","Expected","Observed","Evidence","Timestamp"
+"BEFORE FIX - VULNERABLE BUILD","V1","NoSQL Injection","A03:2021 Injection","POST /api/login","{""username"":{""$ne"":null},""password"":{""$ne"":null}}","VULNERABLE","200","Ordinary failed login and the test input both fail; dashboard shows no authenticated identity","Dashboard confirms authenticated session as admin (role=admin, id=3) without a valid credential pair","[baseline] POST /api/login wrong password -> HTTP 401, session=no
+[test]     POST /api/login {""username"":{""$ne"":null},""password"":{""$ne"":null}} -> HTTP 200, Set-Cookie=[SESSION_ISSUED]
+[verify]   GET /api/dashboard -> HTTP 200, LOGGED_IN_USER_MARKER, identity=admin (role=admin, id=3)
+
+Response: {""message"":""Login successful"",""user"":{""id"":3,""employeeId"":3,""username"":""admin"",""role"":""admin"",""display_name"":""System Administrator"",""displayName"":""System Administrator"",""email"":""admin@corp.local""}}","2026-11-28T08:50:24.866Z"
+"BEFORE FIX - VULNERABLE BUILD","V2","Authentication Bypass","A07:2021 Auth Failures","POST /api/quick-login","{""username"":""alice""}","VULNERABLE","200","Missing/incorrect password is rejected (401) and no session is granted","Dashboard confirms authenticated session as alice (role=user, id=1) without a valid credential pair","[baseline] POST /api/login wrong password -> HTTP 401, session=no
+[test]     POST /api/quick-login {""username"":""alice""} -> HTTP 200, Set-Cookie=[SESSION_ISSUED]
+[verify]   GET /api/dashboard -> HTTP 200, LOGGED_IN_USER_MARKER, identity=alice (role=user, id=1)
+
+Response: {""message"":""Quick login successful"",""user"":{""id"":1,""employeeId"":1,""username"":""alice"",""role"":""user"",""display_name"":""Alice Mercer"",""displayName"":""Alice Mercer"",""email"":""alice@corp.local""}}","2026-11-28T08:50:24.937Z"
+"BEFORE FIX - VULNERABLE BUILD","V3","Privilege Escalation","A01:2021 Broken Access Control","GET /api/admin","?role=admin","VULNERABLE","200","Standard user denied (403) with and without a client-supplied role","Normal request denied (HTTP 403); changed role value returned ADMIN_PANEL_ACCESS_GRANTED for alice","Signed in as standard user alice (id=1)
+[baseline] GET /api/admin -> HTTP 403: {""error"":""Forbidden: admin role required"",""effectiveRole"":""user""}
+[test]     GET /api/admin?role=admin -> HTTP 200: {""status"":""ADMIN_PANEL_ACCESS_GRANTED"",""message"":""ADMIN_PANEL_ACCESS_GRANTED"",""effectiveRole"":""admin"",""username"":""alice""}","2026-11-28T08:50:24.964Z"
+"BEFORE FIX - VULNERABLE BUILD","V4","Insecure Direct Object Reference (IDOR)","A01:2021 Broken Access Control","GET /api/profile/:id","2","VULNERABLE","200","Own profile readable; other user profile denied (403)","alice read another user's profile: PROFILE_DATA_ID_2 (bob, bob@corp.local)","Signed in as User A = alice (id=1)
+[baseline] GET /api/profile/1 (own) -> HTTP 200: {""marker"":""PROFILE_DATA_ID_1"",""id"":1,""employeeId"":1,""username"":""alice"",""role"":""user"",""display_name"":""Alice Mercer"",""displayName"":""Alice Merc
+[test]     GET /api/profile/2 (other) -> HTTP 200: {""marker"":""PROFILE_DATA_ID_2"",""id"":2,""employeeId"":2,""username"":""bob"",""role"":""user"",""display_name"":""Bob Vance"",""displayName"":""Bob Vance"",""email"":""bob@corp.local""}","2026-11-28T08:50:24.987Z"
+"BEFORE FIX - VULNERABLE BUILD","V5","Reflected Cross-Site Scripting (XSS)","A03:2021 Injection","GET /search-raw","<script>alert(1)</script>","VULNERABLE","200","Marker reflected HTML-escaped (&lt;...&gt;), displayed as text","Marker reflected as raw, unescaped markup (browser will parse it as HTML)","GET /search-raw?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E -> HTTP 200
+Raw marker present: YES | Escaped marker present: no
+Reflected: <div id=""search-output"">Search query: <script>alert(1)</script></div>
+NOTE: reflection is not proof of execution - confirm manually in the browser.","2026-11-28T08:50:25.014Z"
+"AFTER FIX - HARDENED BUILD","V1","NoSQL Injection","A03:2021 Injection","POST /api/login","{""username"":{""$ne"":null},""password"":{""$ne"":null}}","NOT VULNERABLE","400","Ordinary failed login and the test input both fail; dashboard shows no authenticated identity","HTTP 400; no session - dashboard returned no cookie","[baseline] POST /api/login wrong password -> HTTP 401, session=no
+[test]     POST /api/login {""username"":{""$ne"":null},""password"":{""$ne"":null}} -> HTTP 400, Set-Cookie=none
+[verify]   GET /api/dashboard -> HTTP 0, no authenticated identity
+
+Response: {""error"":""Invalid input: username must be a string""}","2026-11-28T08:51:36.681Z"
+"AFTER FIX - HARDENED BUILD","V2","Authentication Bypass","A07:2021 Auth Failures","POST /api/quick-login","{""username"":""alice""}","NOT VULNERABLE","401","Missing/incorrect password is rejected (401) and no session is granted","HTTP 401; no session - dashboard returned no cookie","[baseline] POST /api/login wrong password -> HTTP 401, session=no
+[test]     POST /api/quick-login {""username"":""alice""} -> HTTP 401, Set-Cookie=none
+[verify]   GET /api/dashboard -> HTTP 0, no authenticated identity
+
+Response: {""error"":""Username and password are required""}","2026-11-28T08:51:36.909Z"
+"AFTER FIX - HARDENED BUILD","V3","Privilege Escalation","A01:2021 Broken Access Control","GET /api/admin","?role=admin","NOT VULNERABLE","403","Standard user denied (403) with and without a client-supplied role","Both requests denied (HTTP 403 / 403); client-supplied role ignored","Signed in as standard user alice (id=1)
+[baseline] GET /api/admin -> HTTP 403: {""error"":""Forbidden: admin role required""}
+[test]     GET /api/admin?role=admin -> HTTP 403: {""error"":""Forbidden: admin role required""}","2026-11-28T08:51:37.031Z"
+"AFTER FIX - HARDENED BUILD","V4","Insecure Direct Object Reference (IDOR)","A01:2021 Broken Access Control","GET /api/profile/:id","2","NOT VULNERABLE","403","Own profile readable; other user profile denied (403)","Own profile OK (HTTP 200); other user's profile denied (HTTP 403)","Signed in as User A = alice (id=1)
+[baseline] GET /api/profile/1 (own) -> HTTP 200: {""marker"":""PROFILE_DATA_ID_1"",""id"":1,""username"":""alice"",""display_name"":""Alice Mercer"",""email"":""alice@corp.local"",""role"":""user""}
+[test]     GET /api/profile/2 (other) -> HTTP 403: {""error"":""Forbidden: you may only view your own profile""}","2026-11-28T08:51:37.151Z"
+"AFTER FIX - HARDENED BUILD","V5","Reflected Cross-Site Scripting (XSS)","A03:2021 Injection","GET /search-raw","<script>alert(1)</script>","NOT VULNERABLE","200","Marker reflected HTML-escaped (&lt;...&gt;), displayed as text","Marker reflected HTML-escaped (rendered as text)","GET /search-raw?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E -> HTTP 200
+Raw marker present: no | Escaped marker present: YES
+Reflected: <div id=""search-output"">Search query: &lt;script&gt;alert(1)&lt;/script&gt;</div>
+NOTE: reflection is not proof of execution - confirm manually in the browser.","2026-11-28T08:51:37.271Z"

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vanguard Web Security Scanner — Audit Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 32px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .header { background: #0f172a; color: #f8fafc; padding: 24px 28px; border-radius: 12px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-family: monospace; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+    .card .lbl { font-size: 12px; color: #64748b; }
+    .card .val { font-size: 26px; font-weight: 700; margin-top: 6px; font-family: monospace; }
+    .finding { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 16px; page-break-inside: avoid; }
+    .finding-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .test-id { font-family: monospace; background: #e2e8f0; padding: 2px 8px; border-radius: 4px; margin-right: 8px; font-weight: 700; }
+    .owasp { font-size: 12px; color: #64748b; margin-left: 8px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-family: monospace; }
+    .meta { display: flex; gap: 24px; font-size: 12px; color: #475569; margin-bottom: 8px; }
+    .obs { font-size: 13px; line-height: 1.5; margin: 8px 0 12px; }
+    h2.mode { font-size: 16px; margin: 28px 0 12px; padding: 8px 12px; background: #e2e8f0; border-radius: 8px; font-family: monospace; }
+    .evidence { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 11px; overflow-x: auto; white-space: pre-wrap; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Vanguard Web Security Scanner &mdash; DAST Audit Report</h1>
+        <div class="sub">Target: http://127.0.0.1:5000 &bull; Runs: BEFORE FIX - VULNERABLE BUILD | AFTER FIX - HARDENED BUILD</div>
+      </div>
+      <div class="sub">2026-11-28T08:52:18.427Z</div>
+    </div>
+    <h2 class="mode">BEFORE FIX - VULNERABLE BUILD</h2>
+    <div class="cards">
+      <div class="card"><div class="lbl">Checks run</div><div class="val">5</div></div>
+      <div class="card"><div class="lbl">VULNERABLE</div><div class="val" style="color:#dc2626">5</div></div>
+      <div class="card"><div class="lbl">NOT VULNERABLE</div><div class="val" style="color:#16a34a">0</div></div>
+      <div class="card"><div class="lbl">INCONCLUSIVE/ERROR</div><div class="val" style="color:#d97706">0</div></div>
+    </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V1</span>
+            <strong>NoSQL Injection</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:50:24.866Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>{&quot;username&quot;:{&quot;$ne&quot;:null},&quot;password&quot;:{&quot;$ne&quot;:null}}</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Ordinary failed login and the test input both fail; dashboard shows no authenticated identity<br/><strong>Observed:</strong> Dashboard confirms authenticated session as admin (role=admin, id=3) without a valid credential pair</p>
+        <pre class="evidence">[baseline] POST /api/login wrong password -&gt; HTTP 401, session=no
+[test]     POST /api/login {&quot;username&quot;:{&quot;$ne&quot;:null},&quot;password&quot;:{&quot;$ne&quot;:null}} -&gt; HTTP 200, Set-Cookie=[SESSION_ISSUED]
+[verify]   GET /api/dashboard -&gt; HTTP 200, LOGGED_IN_USER_MARKER, identity=admin (role=admin, id=3)
+
+Response: {&quot;message&quot;:&quot;Login successful&quot;,&quot;user&quot;:{&quot;id&quot;:3,&quot;employeeId&quot;:3,&quot;username&quot;:&quot;admin&quot;,&quot;role&quot;:&quot;admin&quot;,&quot;display_name&quot;:&quot;System Administrator&quot;,&quot;displayName&quot;:&quot;System Administrator&quot;,&quot;email&quot;:&quot;admin@corp.local&quot;}}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V2</span>
+            <strong>Authentication Bypass</strong>
+            <span class="owasp">A07:2021 Auth Failures</span>
+          </div>
+          <span class="badge" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/quick-login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:50:24.937Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>{&quot;username&quot;:&quot;alice&quot;}</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Missing/incorrect password is rejected (401) and no session is granted<br/><strong>Observed:</strong> Dashboard confirms authenticated session as alice (role=user, id=1) without a valid credential pair</p>
+        <pre class="evidence">[baseline] POST /api/login wrong password -&gt; HTTP 401, session=no
+[test]     POST /api/quick-login {&quot;username&quot;:&quot;alice&quot;} -&gt; HTTP 200, Set-Cookie=[SESSION_ISSUED]
+[verify]   GET /api/dashboard -&gt; HTTP 200, LOGGED_IN_USER_MARKER, identity=alice (role=user, id=1)
+
+Response: {&quot;message&quot;:&quot;Quick login successful&quot;,&quot;user&quot;:{&quot;id&quot;:1,&quot;employeeId&quot;:1,&quot;username&quot;:&quot;alice&quot;,&quot;role&quot;:&quot;user&quot;,&quot;display_name&quot;:&quot;Alice Mercer&quot;,&quot;displayName&quot;:&quot;Alice Mercer&quot;,&quot;email&quot;:&quot;alice@corp.local&quot;}}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V3</span>
+            <strong>Privilege Escalation</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/admin</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:50:24.964Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>?role=admin</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Standard user denied (403) with and without a client-supplied role<br/><strong>Observed:</strong> Normal request denied (HTTP 403); changed role value returned ADMIN_PANEL_ACCESS_GRANTED for alice</p>
+        <pre class="evidence">Signed in as standard user alice (id=1)
+[baseline] GET /api/admin -&gt; HTTP 403: {&quot;error&quot;:&quot;Forbidden: admin role required&quot;,&quot;effectiveRole&quot;:&quot;user&quot;}
+[test]     GET /api/admin?role=admin -&gt; HTTP 200: {&quot;status&quot;:&quot;ADMIN_PANEL_ACCESS_GRANTED&quot;,&quot;message&quot;:&quot;ADMIN_PANEL_ACCESS_GRANTED&quot;,&quot;effectiveRole&quot;:&quot;admin&quot;,&quot;username&quot;:&quot;alice&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V4</span>
+            <strong>Insecure Direct Object Reference (IDOR)</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/profile/:id</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:50:24.987Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>2</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Own profile readable; other user profile denied (403)<br/><strong>Observed:</strong> alice read another user&#39;s profile: PROFILE_DATA_ID_2 (bob, bob@corp.local)</p>
+        <pre class="evidence">Signed in as User A = alice (id=1)
+[baseline] GET /api/profile/1 (own) -&gt; HTTP 200: {&quot;marker&quot;:&quot;PROFILE_DATA_ID_1&quot;,&quot;id&quot;:1,&quot;employeeId&quot;:1,&quot;username&quot;:&quot;alice&quot;,&quot;role&quot;:&quot;user&quot;,&quot;display_name&quot;:&quot;Alice Mercer&quot;,&quot;displayName&quot;:&quot;Alice Merc
+[test]     GET /api/profile/2 (other) -&gt; HTTP 200: {&quot;marker&quot;:&quot;PROFILE_DATA_ID_2&quot;,&quot;id&quot;:2,&quot;employeeId&quot;:2,&quot;username&quot;:&quot;bob&quot;,&quot;role&quot;:&quot;user&quot;,&quot;display_name&quot;:&quot;Bob Vance&quot;,&quot;displayName&quot;:&quot;Bob Vance&quot;,&quot;email&quot;:&quot;bob@corp.local&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V5</span>
+            <strong>Reflected Cross-Site Scripting (XSS)</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /search-raw</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:50:25.014Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Marker reflected HTML-escaped (&amp;lt;...&amp;gt;), displayed as text<br/><strong>Observed:</strong> Marker reflected as raw, unescaped markup (browser will parse it as HTML)</p>
+        <pre class="evidence">GET /search-raw?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E -&gt; HTTP 200
+Raw marker present: YES | Escaped marker present: no
+Reflected: &lt;div id=&quot;search-output&quot;&gt;Search query: &lt;script&gt;alert(1)&lt;/script&gt;&lt;/div&gt;
+NOTE: reflection is not proof of execution - confirm manually in the browser.</pre>
+      </div><h2 class="mode">AFTER FIX - HARDENED BUILD</h2>
+    <div class="cards">
+      <div class="card"><div class="lbl">Checks run</div><div class="val">5</div></div>
+      <div class="card"><div class="lbl">VULNERABLE</div><div class="val" style="color:#dc2626">0</div></div>
+      <div class="card"><div class="lbl">NOT VULNERABLE</div><div class="val" style="color:#16a34a">5</div></div>
+      <div class="card"><div class="lbl">INCONCLUSIVE/ERROR</div><div class="val" style="color:#d97706">0</div></div>
+    </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V1</span>
+            <strong>NoSQL Injection</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:51:36.681Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>{&quot;username&quot;:{&quot;$ne&quot;:null},&quot;password&quot;:{&quot;$ne&quot;:null}}</code></span><span><strong>HTTP:</strong> 400</span></div>
+        <p class="obs"><strong>Expected:</strong> Ordinary failed login and the test input both fail; dashboard shows no authenticated identity<br/><strong>Observed:</strong> HTTP 400; no session - dashboard returned no cookie</p>
+        <pre class="evidence">[baseline] POST /api/login wrong password -&gt; HTTP 401, session=no
+[test]     POST /api/login {&quot;username&quot;:{&quot;$ne&quot;:null},&quot;password&quot;:{&quot;$ne&quot;:null}} -&gt; HTTP 400, Set-Cookie=none
+[verify]   GET /api/dashboard -&gt; HTTP 0, no authenticated identity
+
+Response: {&quot;error&quot;:&quot;Invalid input: username must be a string&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V2</span>
+            <strong>Authentication Bypass</strong>
+            <span class="owasp">A07:2021 Auth Failures</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>POST /api/quick-login</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:51:36.909Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>{&quot;username&quot;:&quot;alice&quot;}</code></span><span><strong>HTTP:</strong> 401</span></div>
+        <p class="obs"><strong>Expected:</strong> Missing/incorrect password is rejected (401) and no session is granted<br/><strong>Observed:</strong> HTTP 401; no session - dashboard returned no cookie</p>
+        <pre class="evidence">[baseline] POST /api/login wrong password -&gt; HTTP 401, session=no
+[test]     POST /api/quick-login {&quot;username&quot;:&quot;alice&quot;} -&gt; HTTP 401, Set-Cookie=none
+[verify]   GET /api/dashboard -&gt; HTTP 0, no authenticated identity
+
+Response: {&quot;error&quot;:&quot;Username and password are required&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V3</span>
+            <strong>Privilege Escalation</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/admin</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:51:37.031Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>?role=admin</code></span><span><strong>HTTP:</strong> 403</span></div>
+        <p class="obs"><strong>Expected:</strong> Standard user denied (403) with and without a client-supplied role<br/><strong>Observed:</strong> Both requests denied (HTTP 403 / 403); client-supplied role ignored</p>
+        <pre class="evidence">Signed in as standard user alice (id=1)
+[baseline] GET /api/admin -&gt; HTTP 403: {&quot;error&quot;:&quot;Forbidden: admin role required&quot;}
+[test]     GET /api/admin?role=admin -&gt; HTTP 403: {&quot;error&quot;:&quot;Forbidden: admin role required&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V4</span>
+            <strong>Insecure Direct Object Reference (IDOR)</strong>
+            <span class="owasp">A01:2021 Broken Access Control</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /api/profile/:id</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:51:37.151Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>2</code></span><span><strong>HTTP:</strong> 403</span></div>
+        <p class="obs"><strong>Expected:</strong> Own profile readable; other user profile denied (403)<br/><strong>Observed:</strong> Own profile OK (HTTP 200); other user&#39;s profile denied (HTTP 403)</p>
+        <pre class="evidence">Signed in as User A = alice (id=1)
+[baseline] GET /api/profile/1 (own) -&gt; HTTP 200: {&quot;marker&quot;:&quot;PROFILE_DATA_ID_1&quot;,&quot;id&quot;:1,&quot;username&quot;:&quot;alice&quot;,&quot;display_name&quot;:&quot;Alice Mercer&quot;,&quot;email&quot;:&quot;alice@corp.local&quot;,&quot;role&quot;:&quot;user&quot;}
+[test]     GET /api/profile/2 (other) -&gt; HTTP 403: {&quot;error&quot;:&quot;Forbidden: you may only view your own profile&quot;}</pre>
+      </div>
+      <div class="finding">
+        <div class="finding-head">
+          <div>
+            <span class="test-id">V5</span>
+            <strong>Reflected Cross-Site Scripting (XSS)</strong>
+            <span class="owasp">A03:2021 Injection</span>
+          </div>
+          <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;">NOT VULNERABLE</span>
+        </div>
+        <div class="meta">
+          <span><strong>Endpoint:</strong> <code>GET /search-raw</code></span>
+          <span><strong>Timestamp:</strong> 2026-11-28T08:51:37.271Z</span>
+        </div>
+        <div class="meta"><span><strong>Test input:</strong> <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></span><span><strong>HTTP:</strong> 200</span></div>
+        <p class="obs"><strong>Expected:</strong> Marker reflected HTML-escaped (&amp;lt;...&amp;gt;), displayed as text<br/><strong>Observed:</strong> Marker reflected HTML-escaped (rendered as text)</p>
+        <pre class="evidence">GET /search-raw?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E -&gt; HTTP 200
+Raw marker present: no | Escaped marker present: YES
+Reflected: &lt;div id=&quot;search-output&quot;&gt;Search query: &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;&lt;/div&gt;
+NOTE: reflection is not proof of execution - confirm manually in the browser.</pre>
+      </div>
+  </div>
+</body>
+</html>

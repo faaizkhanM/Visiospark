@@ -1,0 +1,454 @@
+[
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "regression",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"alice\",\"password\":\"wrong-password\"}",
+    "status": 401,
+    "response": "{\"error\":\"Invalid username or password\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "regression",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"alice\",\"password\":\"Alice@123\"}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/admin",
+    "request_body": "",
+    "status": 403,
+    "response": "{\"error\":\"Forbidden: admin role required\",\"effectiveRole\":\"user\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/profile/1",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"PROFILE_DATA_ID_1\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "regression",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"admin\",\"password\":\"Admin@123\"}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/admin",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"status\":\"ADMIN_PANEL_ACCESS_GRANTED\",\"message\":\"ADMIN_PANEL_ACCESS_GRANTED\",\"effectiveRole\":\"admin\",\"username\":\"admin\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/profile/2",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"PROFILE_DATA_ID_2\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "regression-admin",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "V1",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "V1",
+    "browser_fetch": "200 {\"message\":\"Login successful\",\"user\":{\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}}"
+  },
+  {
+    "scenario": "V1",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":{\"$ne\":null},\"password\":{\"$ne\":null}}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}}"
+  },
+  {
+    "scenario": "V1",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "V1",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":3,\"employeeId\":3,\"username\":\"admin\",\"role\":\"admin\",\"display_name\":\"System Administrator\",\"displayName\":\"System Administrator\",\"email\":\"admin@corp.local\"}"
+  },
+  {
+    "scenario": "V2",
+    "method": "POST",
+    "url": "/api/quick-login",
+    "request_body": "{\"username\":\"bob\"}",
+    "status": 200,
+    "response": "{\"message\":\"Quick login successful\",\"user\":{\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}}"
+  },
+  {
+    "scenario": "V2",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "V2",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "V2",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "V2",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "V3",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"alice\",\"password\":\"Alice@123\"}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/admin",
+    "request_body": "",
+    "status": 403,
+    "response": "{\"error\":\"Forbidden: admin role required\",\"effectiveRole\":\"user\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/admin?role=admin",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"status\":\"ADMIN_PANEL_ACCESS_GRANTED\",\"message\":\"ADMIN_PANEL_ACCESS_GRANTED\",\"effectiveRole\":\"admin\",\"username\":\"alice\"}"
+  },
+  {
+    "scenario": "V3",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "V4",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"alice\",\"password\":\"Alice@123\"}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/profile/1",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"PROFILE_DATA_ID_1\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/profile/2",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"PROFILE_DATA_ID_2\",\"id\":2,\"employeeId\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"displayName\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  },
+  {
+    "scenario": "V4",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/login",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>AegisCorp Workspace</title>\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link\r\n      href=\"https://fonts.googleapis.com/css2?family="
+  },
+  {
+    "scenario": "V5",
+    "method": "POST",
+    "url": "/api/login",
+    "request_body": "{\"username\":\"alice\",\"password\":\"Alice@123\"}",
+    "status": 200,
+    "response": "{\"message\":\"Login successful\",\"user\":{\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}}"
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/api/search?q=%3Cimg%20src%3Dx%20onerror%3D%22document.body.insertAdjacentHTML(%27afterbegin%27%2C%27%3Cdiv%20id%3Dvsxss%20style%3Dbackground%3A%23facc15%3Bpadding%3A12px%3Bfont%3Abold%2020px%20monospace%3EVS_XSS_EXECUTED%20(harmless%20local%20marker)%3C%2Fdiv%3E%27)%22%3E",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"query\":\"<img src=x onerror=\\\"document.body.insertAdjacentHTML('afterbegin','<div id=vsxss style=background:#facc15;padding:12px;font:bold 20px monospace>VS_XSS_EXECUTED (harmless local marker)</div>')\\\">\",\"results\":[]}"
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/api/dashboard",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":1,\"employeeId\":1,\"username\":\"alice\",\"role\":\"user\",\"display_name\":\"Alice Mercer\",\"displayName\":\"Alice Mercer\",\"email\":\"alice@corp.local\"}"
+  },
+  {
+    "scenario": "V5",
+    "marker_executed_in_spa": true
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/search-raw?q=%3Cimg%20src%3Dx%20onerror%3D%22document.body.insertAdjacentHTML%28%27afterbegin%27%2C%27%3Cdiv%20id%3Dvsxss%20style%3Dbackground%3A%23facc15%3Bpadding%3A12px%3Bfont%3Abold%2020px%20monospace%3EVS_XSS_EXECUTED%20%28harmless%20local%20marker%29%3C/div%3E%27%29%22%3E",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Raw Search - AegisCorp</title>\n</head>\n<body>\n  <h1>Directory Search (Raw)</h1>\n  <div id=\"search-output\">Search query: <img src=x onerror=\"document.body.insertAdjacentHTML('afterbegin','<div id=vsxss style=background:#facc15;padding:12px;font:bold 20px monospace>VS_XSS_EXECUTED (harmless local marker)</div>')\"></div>\n  <p"
+  },
+  {
+    "scenario": "V5",
+    "marker_executed_in_raw": true
+  },
+  {
+    "scenario": "V5",
+    "method": "GET",
+    "url": "/search-raw?q=%3Cb%20id%3Dvsmark%20style%3Dcolor%3Ared%3EVS_MARKER%3C/b%3E",
+    "request_body": "",
+    "status": 200,
+    "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Raw Search - AegisCorp</title>\n</head>\n<body>\n  <h1>Directory Search (Raw)</h1>\n  <div id=\"search-output\">Search query: <b id=vsmark style=color:red>VS_MARKER</b></div>\n  <p><a href=\"/search\">Back to App Search</a></p>\n</body>\n</html>"
+  },
+  {
+    "scenario": "tool",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/health",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"ok\":true,\"target\":\"http://127.0.0.1:5000\",\"status\":302,\"latencyMs\":5}"
+  },
+  {
+    "scenario": "tool",
+    "method": "POST",
+    "url": "http://127.0.0.1:5001/api/run-all",
+    "request_body": "{\"payloads\":{\"V1\":\"{\\\"username\\\":{\\\"$ne\\\":null},\\\"password\\\":{\\\"$ne\\\":null}}\",\"V2\":\"{\\\"username\\\":\\\"alice\\\"}\",\"V3\":\"?role=admin\",\"V4\":\"2\",\"V5\":\"<script>alert(1)</script>\"},\"mode\":\"BEFORE FIX - VULNERABLE BUILD\"}",
+    "status": 200,
+    "response": "{\"mode\":\"BEFORE FIX - VULNERABLE BUILD\",\"results\":[{\"id\":\"V1\",\"name\":\"NoSQL Injection\",\"owasp\":\"A03:2021 Injection\",\"method\":\"POST\",\"endpoint\":\"/api/login\",\"defaultPayload\":\"{\\\"username\\\":{\\\"$ne\\\":null},\\\"password\\\":{\\\"$ne\\\":null}}\",\"expected\":\"Ordinary failed login and the test input both fail; dashboard shows no authenticated identity\",\"payload\":\"{\\\"username\\\":{\\\"$ne\\\":null},\\\"password\\\":{\\\"$ne\\"
+  },
+  {
+    "scenario": "tool",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/health",
+    "request_body": "",
+    "status": 200,
+    "response": "{\"ok\":true,\"target\":\"http://127.0.0.1:5000\",\"status\":302,\"latencyMs\":13}"
+  }
+]

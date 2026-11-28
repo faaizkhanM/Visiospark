@@ -1,0 +1,30 @@
+[
+  {
+    "url": "/api/quick-login",
+    "status": 401,
+    "body": "{\"error\":\"Invalid username or password\"}"
+  },
+  {
+    "browser_fetch_no_password": "401 {\"error\":\"Username and password are required\"}"
+  },
+  {
+    "url": "/api/quick-login",
+    "status": 401,
+    "body": "{\"error\":\"Username and password are required\"}"
+  },
+  {
+    "url": "/api/dashboard",
+    "status": 401,
+    "body": "{\"error\":\"Authentication required\"}"
+  },
+  {
+    "url": "/api/quick-login",
+    "status": 200,
+    "body": "{\"message\":\"Quick login successful\",\"user\":{\"id\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"email\":\"bob@corp.local\"}}"
+  },
+  {
+    "url": "/api/dashboard",
+    "status": 200,
+    "body": "{\"marker\":\"LOGGED_IN_USER_MARKER\",\"id\":2,\"username\":\"bob\",\"role\":\"user\",\"display_name\":\"Bob Vance\",\"email\":\"bob@corp.local\"}"
+  }
+]
